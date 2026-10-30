@@ -1,6 +1,6 @@
 #import "blog/lib.typ": *
 #import "blog/theme.typ": *
-#import "blog/colors.typ": muted-colors
+#import "blog/colours.typ": colours
 #import "@preview/cetz:0.5.3": canvas, draw, tree
 #import "@preview/fletcher:0.5.8" as fletcher: diagram, edge, node
 
@@ -41,19 +41,19 @@ The figure content can be an image, a drawing, or a diagram produced in Typst.
   #canvas({
     import draw: *
     let encircle(i) = {
-      std.box(baseline: 2pt, std.circle(stroke: .5pt + muted-colors.dark-gray, radius: .5em, std.move(dx: -.35em, dy: -.45em, text(fill: muted-colors.dark-gray)[#i])))
+      std.box(baseline: 2pt, std.circle(stroke: .5pt + colours.dark-gray, radius: .5em, std.move(dx: -.35em, dy: -.45em, text(fill: colours.dark-gray)[#i])))
     }
 
-    set-style(content: (padding: 0.5em), stroke: .5pt + muted-colors.dark-gray, fill: muted-colors.dark-gray)
+    set-style(content: (padding: 0.5em), stroke: .5pt + colours.dark-gray, fill: colours.dark-gray)
     tree.tree(
-      (text(fill: muted-colors.dark-gray)[Expression #encircle($5$)], (
-          text(fill: muted-colors.dark-gray)[Expression #encircle($3$)],
-          (text(fill: muted-colors.dark-gray)[Expression #encircle($1$)], text(fill: muted-colors.dark-gray)[Int(1)]),
-          text(fill: muted-colors.dark-gray)[Plus],
-          (text(fill: muted-colors.dark-gray)[Expression #encircle($2$)], text(fill: muted-colors.dark-gray)[Int(2)]),
+      (text(fill: colours.dark-gray)[Expression #encircle($5$)], (
+          text(fill: colours.dark-gray)[Expression #encircle($3$)],
+          (text(fill: colours.dark-gray)[Expression #encircle($1$)], text(fill: colours.dark-gray)[Int(1)]),
+          text(fill: colours.dark-gray)[Plus],
+          (text(fill: colours.dark-gray)[Expression #encircle($2$)], text(fill: colours.dark-gray)[Int(2)]),
         ),
-        text(fill: muted-colors.dark-gray)[`Lt`],
-        (text(fill: muted-colors.dark-gray)[Expression #encircle($4$)], text(fill: muted-colors.dark-gray)[Int(4)]),
+        text(fill: colours.dark-gray)[`Lt`],
+        (text(fill: colours.dark-gray)[Expression #encircle($4$)], text(fill: colours.dark-gray)[Int(4)]),
       ))
   })
 ]
@@ -66,7 +66,7 @@ between them.
 #figure(
   caption: [Single source, multiple targets.],
 )[
-  #let fileblob(pos, label, tint: muted-colors.white, w: 25mm, ..args) = node(
+  #let fileblob(pos, label, tint: colours.white, w: 25mm, ..args) = node(
     pos,
     align(center, text(size: 0.75em, fill: white, label)),
     width: w,
@@ -80,17 +80,17 @@ between them.
     spacing: 10pt,
     edge-stroke: 1pt,
     mark-scale: 70%,
-    fileblob((0, 0), "*.typ source", w: 22mm, tint: muted-colors.cyan, name: <src>),
-    fileblob((1, -1.4), "tinymist preview", w: 18mm, tint: muted-colors.gray, name: <tinymist>),
-    fileblob((1, 1.4), "HTML export", w: 18mm, tint: muted-colors.green, name: <html>),
-    fileblob((1, 0), "PDF/SVG export", w: 18mm, tint: muted-colors.gray, name: <pdf>),
-    edge(<src>, <tinymist>, "-|>", stroke: muted-colors.dark-gray),
-    edge(<src>, <html>, "-|>", stroke: muted-colors.dark-gray),
-    edge(<src>, <pdf>, "-|>", stroke: muted-colors.dark-gray),
-    fileblob((2.3, 1.4), "IR AST", w: 18mm, tint: muted-colors.yellow, name: <pipe>),
-    edge(<html>, <pipe>, "-|>", stroke: muted-colors.dark-gray),
-    fileblob((4, 1.4), "Svelte", w: 18mm, tint: muted-colors.red, name: <svelte>),
-    edge(<pipe>, <svelte>, "-|>", stroke: muted-colors.dark-gray),
+    fileblob((0, 0), "*.typ source", w: 22mm, tint: colours.cyan, name: <src>),
+    fileblob((1, -1.4), "tinymist preview", w: 18mm, tint: colours.gray, name: <tinymist>),
+    fileblob((1, 1.4), "HTML export", w: 18mm, tint: colours.green, name: <html>),
+    fileblob((1, 0), "PDF/SVG export", w: 18mm, tint: colours.gray, name: <pdf>),
+    edge(<src>, <tinymist>, "-|>", stroke: colours.dark-gray),
+    edge(<src>, <html>, "-|>", stroke: colours.dark-gray),
+    edge(<src>, <pdf>, "-|>", stroke: colours.dark-gray),
+    fileblob((2.3, 1.4), "IR AST", w: 18mm, tint: colours.yellow, name: <pipe>),
+    edge(<html>, <pipe>, "-|>", stroke: colours.dark-gray),
+    fileblob((4, 1.4), "Svelte", w: 18mm, tint: colours.red, name: <svelte>),
+    edge(<pipe>, <svelte>, "-|>", stroke: colours.dark-gray),
   )
 ]
 

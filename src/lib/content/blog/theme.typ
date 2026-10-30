@@ -1,8 +1,8 @@
-#import "colors.typ": muted-colors
+#import "colours.typ": colours
 #import "lib.typ": component, is-html
 
 #let fonts = (
-  mono: "DejaVu Sans Mono",
+  sans: "Montserrat",
 )
 
 #let web-root-size = 12pt
@@ -16,10 +16,10 @@
   paged: body => {
     block(
       inset: 2em,
-      stroke: 0.5pt + muted-colors.dark-gray,
-      fill: muted-colors.yellow,
+      stroke: 0.5pt + colours.dark-gray,
+      fill: colours.yellow,
       {
-        block(text(font: fonts.mono, fill: muted-colors.dark-gray, upper(label)))
+        block(text(font: fonts.sans, fill: colours.dark-gray, upper(label)))
         body
       }
     )
@@ -32,19 +32,19 @@
 #let theme(body) = context {
   // Match the web article's 0.75rem body and 1.75rem list padding.
   let margin = 4 * rem(1)
-  let character-width = measure(text(font: fonts.mono, size: font-size, "0")).width
+  let character-width = measure(text(font: fonts.sans, size: font-size, "0")).width
   set page(width: 80 * character-width + 2 * margin, margin: margin)
-  set text(font: fonts.mono, size: font-size)
+  set text(font: fonts.sans, size: font-size)
   set enum(indent: rem(1.75))
   set list(indent: rem(1.75))
 
   show raw.where(block: true): it => if is-html() { it } else {
       block(width: 100%, inset: 1em, radius: 0.25em,
-      fill: muted-colors.yellow, stroke: 0.5pt + muted-colors.gray, it)
+      fill: colours.yellow, stroke: 0.5pt + colours.gray, it)
   }
   show raw.where(block: false): it => if is-html() { it } else {
     box(inset: (x: 0.25em, y: 0.1em), radius: 0.25em,
-      fill: muted-colors.yellow, stroke: 0.5pt + muted-colors.gray, it)
+      fill: colours.yellow, stroke: 0.5pt + colours.gray, it)
   }
   show outline.entry: it => if is-html() { it } else {
     block(inset: (left: 2em), width: 100%,
