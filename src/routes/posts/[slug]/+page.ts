@@ -1,8 +1,8 @@
 import { error } from '@sveltejs/kit';
 
-import { getPrevAndNextPostLinks, validatePostMetadata } from '$lib/posts';
-import type { PostMetadata } from '$lib/types';
-import type { TypstNode } from '$tyquire';
+import { getPrevAndNextPostLinks, validatePostMetadata } from '#lib/posts.js';
+import type { PostMetadata } from '#lib/types.js';
+import type { TypstNode } from '#tyquire';
 
 export async function load({ params, parent }) {
     const document = await importPostDocument(params.slug).catch(() => null);

@@ -1,16 +1,17 @@
 <script lang="ts">
-    import { base } from '$app/paths';
+    import type { ResolvedPathname } from '$app/types';
     import {
         description as siteDescription,
         siteUrl,
         socialImageUrl,
         title as siteTitle
-    } from '$lib/config';
+    } from '#lib/config.js';
+    import { getSiteUrl } from '#lib/seo.js';
 
     interface Props {
         title: string;
         description?: string;
-        path: string;
+        path: ResolvedPathname;
         type?: 'article' | 'website';
         publishedAt?: string;
     }
@@ -24,10 +25,7 @@
     }: Props = $props();
 
     const pageTitle = $derived(title === siteTitle ? siteTitle : `${title} | ${siteTitle}`);
-    const canonicalPath = $derived(`${base}${path}`);
-    const canonicalUrl = $derived(
-        siteUrl ? new URL(canonicalPath, `${siteUrl.replace(/\/+$/, '')}/`).toString() : undefined
-    );
+    const canonicalUrl = $derived(siteUrl ? getSiteUrl(path) : undefined);
     const imageUrl = $derived(socialImageUrl || undefined);
 </script>
 

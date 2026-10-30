@@ -1,4 +1,4 @@
-import { getPosts, getTagSummaries } from '$lib/posts';
+import { getPosts, getTagSummaries } from '#lib/posts.js';
 import type { PageLoad } from './$types';
 
 export const load: PageLoad = () => {

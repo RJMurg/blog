@@ -1,11 +1,12 @@
 import { resolve } from '$app/paths';
+import type { ResolvedPathname } from '$app/types';
 
-import type { PostMetadata } from '$lib/types';
-import { toKebabCase } from '$lib/utils';
+import type { PostMetadata } from '#lib/types.js';
+import { toKebabCase } from '#lib/utils.js';
 
 export interface PostSummary extends PostMetadata {
     slug: string;
-    href: string;
+    href: ResolvedPathname;
 }
 
 export interface TagSummary {
@@ -90,7 +91,7 @@ function validateDate(
 }
 
 export function getPosts(): PostSummary[] {
-    const modules = import.meta.glob<{ metadata: PostMetadata }>('$lib/content/*.typ', {
+    const modules = import.meta.glob<{ metadata: PostMetadata }>('./content/*.typ', {
         eager: true
     });
 
@@ -98,7 +99,7 @@ export function getPosts(): PostSummary[] {
         const slug = path.split('/').at(-1)!.replace('.typ', '');
         return {
             slug,
-            href: resolve(`/posts/${slug}`),
+            href: resolve('/posts/[slug]', { slug }),
             ...validatePostMetadata(mod.metadata, path)
         };
     });

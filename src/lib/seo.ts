@@ -1,10 +1,10 @@
-import { base } from '$app/paths';
+import type { ResolvedPathname } from '$app/types';
 
-import { siteUrl } from '$lib/config';
+import { siteUrl } from '#lib/config.js';
 
-export function getSiteUrl(path: string): string {
-    const sitePath = `${base}${path}`;
-    return siteUrl ? new URL(sitePath, `${siteUrl.replace(/\/+$/, '')}/`).toString() : sitePath;
+// `path` must come from `resolve()`, which already includes the base path.
+export function getSiteUrl(path: ResolvedPathname): string {
+    return siteUrl ? new URL(path, `${siteUrl.replace(/\/+$/, '')}/`).toString() : path;
 }
 
 export function escapeXml(value: string): string {

@@ -1,7 +1,7 @@
 <script lang="ts">
     import { resolve } from '$app/paths';
     import { prefersReducedMotion } from 'svelte/motion';
-    import type { PostSummary } from '$lib/posts';
+    import type { PostSummary } from '#lib/posts.js';
 
     let {
         prevPost = null,

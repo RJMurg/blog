@@ -1,8 +1,8 @@
 <script lang="ts">
     import { onMount } from 'svelte';
     import { page } from '$app/state';
-    import * as config from '$lib/config';
-    import { pages } from '$lib/config';
+    import * as config from '#lib/config.js';
+    import { pages } from '#lib/config.js';
     import { resolve } from '$app/paths';
 
     type Theme = 'light' | 'dark';
@@ -38,7 +38,7 @@
 >
     <div class="flex gap-4 justify-between">
         <a class="font-monospace text-md pt-2 pb-1" href={resolve('/')} aria-label="Home"
-            ><span>{config.name}:blog</span></a
+            ><span>{config.name}'s Blog</span></a
         >
         <nav class="items-center flex font-monospace lowercase text-dim-foreground">
             <!-- Block form, not disable-next-line: the href sits mid-tag and the

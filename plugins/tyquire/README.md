@@ -72,8 +72,8 @@ Use `TypstRenderer` with a component registry to render the compiled nodes:
 
 ```svelte
 <script lang="ts">
-    import { components } from '$lib/components/article/components';
-    import TypstRenderer from '$tyquire/svelte/TypstRenderer.svelte';
+    import { components } from '#lib/components/article/components.js';
+    import TypstRenderer from '#tyquire/svelte/TypstRenderer.svelte';
 
     let { nodes } = $props();
 </script>

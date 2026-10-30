@@ -1,10 +1,11 @@
 <script lang="ts">
-    import { browser } from '$app/environment';
+    import { resolve } from '$app/paths';
+    import { browser } from '$app/env';
     import { page } from '$app/state';
-    import Seo from '$lib/components/Seo.svelte';
-    import { getPostsByTag, getTagLabel, normalizeTag } from '$lib/posts';
-    import Tag from '$lib/components/Tag.svelte';
-    import { formatDate } from '$lib/utils';
+    import Seo from '#lib/components/Seo.svelte';
+    import { getPostsByTag, getTagLabel, normalizeTag } from '#lib/posts.js';
+    import Tag from '#lib/components/Tag.svelte';
+    import { formatDate } from '#lib/utils.js';
     import type { PageProps } from './$types';
 
     let { data }: PageProps = $props();
@@ -14,7 +15,7 @@
     let matchingPosts = $derived(getPostsByTag(data.posts, selectedTag));
 </script>
 
-<Seo title="Tags" path="/tags" />
+<Seo title="Tags" path={resolve('/tags')} />
 
 <main id="main" class="tags-page">
     <div class="tags-content">

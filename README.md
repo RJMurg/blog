@@ -58,8 +58,8 @@ Write the post here.
 - `src/routes/posts/` - Post archive and article routes.
 - `src/routes/tags/` - Query-based tag filtering.
 - `plugins/tyquire/` - The Tyquire Vite plugin and Svelte renderer.
-- `vite.config.ts` - Tyquire and Shiki integration.
-- `svelte.config.js` - SvelteKit adapter and the `$tyquire` alias.
+- `vite.config.ts` - Tyquire, Shiki, and SvelteKit configuration (adapter, base path).
+- `package.json` `imports` - The `#lib` and `#tyquire` subpath aliases.
 
 ## Static deployment
 

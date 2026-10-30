@@ -1,15 +1,17 @@
-import { getPosts } from '$lib/posts';
-import { escapeXml, getSiteUrl } from '$lib/seo';
+import { resolve } from '$app/paths';
+
+import { getPosts } from '#lib/posts.js';
+import { escapeXml, getSiteUrl } from '#lib/seo.js';
 
 export const prerender = true;
 
 export function GET() {
     const paths = [
-        '/',
-        '/about',
-        '/posts',
-        '/tags',
-        ...getPosts().map((post) => `/posts/${post.slug}`)
+        resolve('/'),
+        resolve('/about'),
+        resolve('/posts'),
+        resolve('/tags'),
+        ...getPosts().map((post) => post.href)
     ];
     const urls = paths
         .map((path) => `  <url>\n    <loc>${escapeXml(getSiteUrl(path))}</loc>\n  </url>`)

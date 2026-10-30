@@ -1,12 +1,13 @@
 <script lang="ts">
-    import '$lib/css/article.css';
+    import { resolve } from '$app/paths';
+    import '#lib/css/article.css';
 
-    import Seo from '$lib/components/Seo.svelte';
-    import Tag from '$lib/components/Tag.svelte';
-    import PostNavigation from '$lib/components/PostNavigation.svelte';
-    import { components } from '$lib/components/article/components';
-    import { formatDate, toKebabCase } from '$lib/utils';
-    import TypstRenderer from '$tyquire/svelte/TypstRenderer.svelte';
+    import Seo from '#lib/components/Seo.svelte';
+    import Tag from '#lib/components/Tag.svelte';
+    import PostNavigation from '#lib/components/PostNavigation.svelte';
+    import { components } from '#lib/components/article/components.js';
+    import { formatDate, toKebabCase } from '#lib/utils.js';
+    import TypstRenderer from '#tyquire/svelte/TypstRenderer.svelte';
 
     import type { PageProps } from './$types';
 
@@ -17,7 +18,7 @@
 <Seo
     title={metadata.title}
     description={metadata.desc}
-    path={`/posts/${data.slug}`}
+    path={resolve('/posts/[slug]', { slug: data.slug })}
     type="article"
     publishedAt={metadata.publish_date}
 />

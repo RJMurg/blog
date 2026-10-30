@@ -1,12 +1,13 @@
 <script lang="ts">
-    import { formatDate } from '$lib/utils';
-    import Seo from '$lib/components/Seo.svelte';
+    import { resolve } from '$app/paths';
+    import { formatDate } from '#lib/utils.js';
+    import Seo from '#lib/components/Seo.svelte';
     import type { PageProps } from './$types';
 
     let { data }: PageProps = $props();
 </script>
 
-<Seo title="Posts" path="/posts" />
+<Seo title="Posts" path={resolve('/posts')} />
 
 <main id="main" class="posts-page">
     <section class="posts-content">

@@ -1,9 +1,10 @@
 <script lang="ts">
-    import * as config from '$lib/config';
-    import Seo from '$lib/components/Seo.svelte';
+    import { resolve } from '$app/paths';
+    import * as config from '#lib/config.js';
+    import Seo from '#lib/components/Seo.svelte';
 </script>
 
-<Seo title={config.title} path="/" />
+<Seo title={config.title} path={resolve('/')} />
 
 <main id="main" class="page-prose">
     <div class="page-content">
