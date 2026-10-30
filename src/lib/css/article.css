@@ -1,7 +1,7 @@
 /* ─── Article Styling ────────────────────────────────────────────────────────── */
 
 .typst {
-	font-family: var(--font-monospace);
+	font-family: var(--font-sans);
 	font-size: 0.75rem;
 	line-height: 1.5;
 	color: var(--text-2);
@@ -20,7 +20,7 @@
 .typst h4,
 .typst h5,
 .typst h6 {
-	font-family: var(--font-monospace);
+	font-family: var(--font-sans);
 	line-height: 1.1;
 	text-wrap: balance;
 	position: relative;
@@ -193,7 +193,7 @@
  * The house label: uppercase monospace, worn by callout labels.
  */
 .typst .callout > .label {
-	font-family: var(--font-monospace);
+	font-family: var(--font-sans);
 	font-size: 0.8rem;
 	line-height: 1;
 	letter-spacing: 0.05rem;
@@ -244,7 +244,7 @@
 
 	text-transform: uppercase;
 	letter-spacing: 0.07rem;
-	font-family: var(--font-monospace);
+	font-family: var(--font-sans);
 }
 .typst section[role='doc-endnotes'] ol {
 	margin: 0;
@@ -289,7 +289,7 @@
 }
 
 .typst .figure-block > figcaption {
-	font-family: var(--font-monospace);
+	font-family: var(--font-sans);
 	font-size: 0.875rem;
 	line-height: 1.5;
 	text-wrap: pretty;

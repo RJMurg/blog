@@ -479,12 +479,13 @@
 
 <style>
     .animation {
+        /* Brand Orange-700, Neutral-800/400/100, Teal-700 and Red-700 */
         --animation-active: #c2410c;
-        --animation-border: #292524;
-        --animation-edge: #a8a29e;
-        --animation-node: #f5f5f4;
+        --animation-border: #262626;
+        --animation-edge: #a3a3a3;
+        --animation-node: #f5f5f5;
         --animation-path: #0f766e;
-        --animation-route: #be123c;
+        --animation-route: #b91c1c;
     }
 
     canvas {
@@ -502,8 +503,8 @@
     }
 
     :global(html[color-scheme='dark']) .animation {
-        --animation-border: #d6d3d185;
-        --animation-edge: #57534e;
-        --animation-node: #292524;
+        --animation-border: #d4d4d485;
+        --animation-edge: #525252;
+        --animation-node: #262626;
     }
 </style>

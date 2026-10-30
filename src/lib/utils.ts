@@ -19,3 +19,9 @@ export function toKebabCase(str: string): string {
         .replace(/^-+|-+$/g, '')
         .toLowerCase();
 }
+
+export function truncate(str: string, limit: number): string {
+    if (str.length <= limit) return str;
+    const cut = str.lastIndexOf(' ', limit);
+    return (cut > 0 ? str.slice(0, cut) : str.slice(0, limit)) + '...';
+}

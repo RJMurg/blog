@@ -1,0 +1,19 @@
+node_modules
+.git
+.gitignore
+build
+.svelte-kit
+
+# Not needed in the image; excluded so editing them doesn't invalidate the build cache
+.dockerignore
+Dockerfile
+README.md
+LICENSE
+.forgejo
+.github
+.idea
+.vscode
+.zed
+.claude
+.DS_Store
+deploy

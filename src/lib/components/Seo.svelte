@@ -6,7 +6,7 @@
         socialImageUrl,
         title as siteTitle
     } from '#lib/config.js';
-    import { getSiteUrl } from '#lib/seo.js';
+    import { getRasterUrl, getSiteUrl } from '#lib/seo.js';
 
     interface Props {
         title: string;
@@ -26,7 +26,7 @@
 
     const pageTitle = $derived(title === siteTitle ? siteTitle : `${title} | ${siteTitle}`);
     const canonicalUrl = $derived(siteUrl ? getSiteUrl(path) : undefined);
-    const imageUrl = $derived(socialImageUrl || undefined);
+    const imageUrl = $derived(socialImageUrl || getRasterUrl(title, description));
 </script>
 
 <svelte:head>
@@ -41,15 +41,13 @@
     {#if canonicalUrl}
         <meta property="og:url" content={canonicalUrl} />
     {/if}
-    {#if imageUrl}
-        <meta property="og:image" content={imageUrl} />
-    {/if}
-    <meta name="twitter:card" content={imageUrl ? 'summary_large_image' : 'summary'} />
+    <meta property="og:image" content={imageUrl} />
+    <meta property="og:image:alt" content={pageTitle} />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={pageTitle} />
     <meta name="twitter:description" content={description} />
-    {#if imageUrl}
-        <meta name="twitter:image" content={imageUrl} />
-    {/if}
+    <meta name="twitter:image" content={imageUrl} />
+    <meta name="twitter:image:alt" content={pageTitle} />
     {#if type === 'article' && publishedAt}
         <meta property="article:published_time" content={publishedAt} />
     {/if}

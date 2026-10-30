@@ -15,7 +15,9 @@
 	 * Each step is its own lightness, not an alpha of the one above. Alpha
 	 * over a pure-black background put dim at 4.08:1 and faint at 2.33:1,
 	 * both under the 4.5:1 WCAG 1.4.3 needs for body text. Every step now
-	 * clears it in both themes; the floor is faint at 4.89:1 dark.
+	 * clears it in both themes, on the surface as well as the background;
+	 * the floor is faint on the dark surface at 6.0:1. Brand Neutral-500
+	 * can't be a step: it is 3.78:1 on the dark background.
 	 */
 	--color-foreground: var(--text-1);
 	--color-muted-foreground: var(--text-2);
@@ -27,10 +29,11 @@
 	 * `--font-x: var(--font-x), …` here — that is a self-reference, and it
 	 * resolves today only because theme.css happens to win the cascade.
 	 */
-	--font-sans: ui-sans-serif, system-ui, sans-serif;
+	--font-sans: 'Montserrat', ui-sans-serif, system-ui, sans-serif;
 	--font-system-ui: ui-sans-serif, system-ui, sans-serif;
 	--font-sans-serif: ui-sans-serif, system-ui, sans-serif;
-	--font-monospace: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+	--font-monospace:
+		'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
 @custom-variant dark (&:is([color-scheme='dark'] *));

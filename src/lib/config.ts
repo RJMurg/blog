@@ -1,8 +1,9 @@
 import { resolve } from '$app/paths';
 
-export const title = 'Ruán\'s Blog';
+export const title = "Ruán's Blog";
 export const name = 'Ruán';
-export const description = 'A blog where I post about things I\'ve done, or things I want to talk about';
+export const description =
+    "A blog where I post about things I've done, or things I want to talk about";
 export const siteUrl: string = 'https://blog.rjm.ie';
 export const socialImageUrl: string = '';
 export const repositoryUrl = 'https://github.com/rjmurg/blog';
