@@ -79,7 +79,7 @@
         ).])
         slot("caption", it.caption.body)
       }
-    })
+    }, zoomable: it.kind == image)
   } else {
     it
   }

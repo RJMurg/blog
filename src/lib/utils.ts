@@ -1,10 +1,13 @@
+// DD/MM/YYYY. In UTC, as `YYYY-MM-DD` parses as UTC midnight and would show
+// the previous day for readers west of UTC.
 export function formatDate(date: string): string {
     const options: Intl.DateTimeFormatOptions = {
         year: 'numeric',
         month: '2-digit',
-        day: '2-digit'
+        day: '2-digit',
+        timeZone: 'UTC'
     };
-    return new Date(date).toLocaleDateString('en-US', options).replace(/\//g, '-');
+    return new Date(date).toLocaleDateString('en-GB', options);
 }
 
 export function padZero(num: number): string {

@@ -309,6 +309,72 @@
 	justify-content: safe center;
 }
 
+/*
+ * Images fit the column instead of scrolling, and enlarge when clicked.
+ * `html.frame` gives the SVG fixed em sizes in an inline style, so these need
+ * `!important`; `height: auto` then follows the viewBox. Diagrams keep
+ * scrolling, as shrinking them would shrink their text.
+ */
+.typst .figure-zoom {
+	display: block;
+	max-width: 100%;
+	padding: 0;
+	border: 0;
+	background: none;
+	cursor: zoom-in;
+}
+
+.typst .figure-zoom > :is(svg, img) {
+	max-width: 100% !important;
+	height: auto !important;
+}
+
+.typst .figure-zoom:focus-visible {
+	outline: 1px solid var(--text-1);
+	outline-offset: 4px;
+}
+
+/*
+ * Covers the viewport and centres the image. The `margin: 0` is deliberate:
+ * Tailwind's reset already removes the UA `margin: auto` that would centre a
+ * modal dialog, so centring is done with flex instead.
+ */
+.typst .figure-dialog {
+	position: fixed;
+	inset: 0;
+	width: 100vw;
+	height: 100dvh;
+	max-width: none;
+	max-height: none;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	background: none;
+	overflow: hidden;
+	cursor: zoom-out;
+}
+
+.typst .figure-dialog[open] {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.typst .figure-dialog::backdrop {
+	background: rgb(10 10 10 / 0.9); /* Brand Neutral-950 */
+}
+
+/*
+ * Scaled up or down to the largest size that fits the screen. The SVG's
+ * default `preserveAspectRatio` (`meet`) centres the image in this box
+ * without distorting it; `object-fit` does the same for an `<img>`.
+ */
+.typst .figure-dialog :is(svg, img) {
+	width: 95vw !important;
+	height: 95dvh !important;
+	object-fit: contain;
+}
+
 .typst .figure-block > figcaption {
 	font-family: var(--font-sans);
 	font-size: 0.875rem;
