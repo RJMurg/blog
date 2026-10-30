@@ -13,6 +13,16 @@
         href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap"
         rel="stylesheet"
     />
+
+    <!-- Rybbit analytics, in builds with NODE_ENV=production only. Vite
+         inlines `PROD`, so dev and other modes don't ship the tag at all. -->
+    {#if import.meta.env.PROD}
+        <script
+            src="https://census.rjm.ie/api/script.js"
+            data-site-id="2dd919fd1ce0"
+            defer
+        ></script>
+    {/if}
 </svelte:head>
 
 <div>

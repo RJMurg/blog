@@ -9,9 +9,9 @@ export const socialImageUrl: string = '';
 export const repositoryUrl = 'https://github.com/rjmurg/blog';
 export const year = new Date().getFullYear();
 export const pages: { name: string; href: string }[] = [
+    { name: 'RJM.ie', href: 'https://rjm.ie' },
     { name: 'Posts', href: resolve(`/posts`) },
-    { name: 'Tags', href: resolve(`/tags`) },
-    { name: 'About', href: resolve(`/about`) }
+    { name: 'Tags', href: resolve(`/tags`) }
 ];
 export const socials: { name: string; href: string }[] = [
     { name: 'GitHub', href: 'https://github.com/rjmurg' },
