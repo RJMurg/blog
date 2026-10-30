@@ -13,7 +13,7 @@
 >
     <div class="flex flex-col items-center gap-2 text-center font-monospace">
         <span class="text-xs text-faint-foreground uppercase tracking-widest">
-            {config.name} &copy; {config.year} &dotsquare;
+            {config.name} &copy; {config.year} |
             <a href={config.repositoryUrl}>Source</a>
         </span>
         <nav
