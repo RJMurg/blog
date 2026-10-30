@@ -32,7 +32,7 @@ export function GET() {
         '  <channel>',
         `    <title>${escapeXml(title)}</title>`,
         `    <description>${escapeXml(description)}</description>`,
-        `    <link>${escapeXml(getSiteUrl(resolve('/')))}</link>`,
+        `    <link>${escapeXml(getSiteUrl(resolve('/posts')))}</link>`,
         `    <atom:link href="${escapeXml(feedUrl)}" rel="self" type="application/rss+xml" />`,
         `    <lastBuildDate>${posts.length ? new Date(posts[0].publish_date).toUTCString() : new Date(0).toUTCString()}</lastBuildDate>`,
         items,

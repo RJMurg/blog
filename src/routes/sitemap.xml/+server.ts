@@ -6,13 +6,7 @@ import { escapeXml, getSiteUrl } from '#lib/seo.js';
 export const prerender = true;
 
 export function GET() {
-    const paths = [
-        resolve('/'),
-        resolve('/about'),
-        resolve('/posts'),
-        resolve('/tags'),
-        ...getPosts().map((post) => post.href)
-    ];
+    const paths = [resolve('/posts'), resolve('/tags'), ...getPosts().map((post) => post.href)];
     const urls = paths
         .map((path) => `  <url>\n    <loc>${escapeXml(getSiteUrl(path))}</loc>\n  </url>`)
         .join('\n');
