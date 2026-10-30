@@ -1,107 +1,105 @@
-# Tyquire Template
+![](https://api.murga.cloud/raster/header?title=BLOG&subtitle=My%20blog,%20made%20in%20Typst%20and%20SvelteKit%0ABuilt%20on%20the%20Tyquire%20template)
 
-A static SvelteKit blog starter for writing posts in Typst.
+# Blog
 
-Tyquire is the Vite plugin included in this repository. It compiles Typst
-posts to HTML, extracts their metadata, walks the document into typed blocks,
-and renders those blocks with Svelte components.
+My personal blog, powered by [typst](https://github.com/typst/typst) and [SvelteKit](https://svelte.dev/docs/kit).
+This was formed from the [Tyquire template](https://github.com/chinzhening/tyquire-template), a huge thanks to its author for making this.
 
-## Requirements
+## Features
 
-- Node.js 22 or newer.
-- Typst 0.15.0 or newer with HTML export support.
-- Typst output uses the fonts available to the Typst process. Set
-  `TYPST_FONT_PATH` when a custom font directory is needed.
+- **Tags**: Categorise posts with tags, and filter them on the tags page.
+- **Link Preview**: Open Graph and Twitter cards on every page, with a per-page header image from Raster.
+- **SEO**: Canonical URLs, a sitemap and an RSS feed.
+- **Analytics**: [Rybbit](https://rybbit.com/), loaded in production builds only.
+- **Light & Dark Themes**: Following the [PrimaryStyle brand](https://rjm.ie/brand), in Montserrat and JetBrains Mono.
 
-## Getting started
+Typst-specific features:
 
-```sh
-npm install
-npm run dev
-```
+- Posts are written in Typst and compiled to HTML at build time by Tyquire, the Vite plugin in [`plugins/tyquire`](./plugins/tyquire/).
+- Typst elements can be rendered as Svelte components, such as figures with click-to-enlarge images, callouts and notices.
+- Syntax highlighting with Shiki, and MathML maths.
 
-Add posts as `.typ` files in `src/lib/content/`. A post imports the shared
-helpers and declares its metadata with `#show: article.with(...)`.
+## Commands
 
-```typst
+All commands are run from the root of the project, from a terminal. You will need Node.js 22 or newer, and [Typst](https://typst.app/open-source/) 0.15.0 or newer on your `PATH`.
+
+| Command           | Action                                       |
+| :---------------- | :------------------------------------------- |
+| `npm install`     | Installs dependencies                        |
+| `npm run dev`     | Starts local dev server at `localhost:5173`  |
+| `npm run build`   | Build your production site to `./build/`     |
+| `npm run preview` | Preview your build locally, before deploying |
+| `npm run check`   | Type-check the site and the Tyquire plugin   |
+| `npm run lint`    | Check formatting and lint rules              |
+| `npm run format`  | Format project files                         |
+
+## Editor Setup
+
+Install the suggested extensions:
+
+- `myriad-dreamin.tinymist`, for writing blog posts in typst.
+- `svelte.svelte-vscode`, for developing Svelte components.
+
+## Writing
+
+Create a new blog post in [`src/lib/content`](./src/lib/content/). The file name becomes the post's URL, so `my-post.typ` is served at `/posts/my-post`.
+
+```typ
 #import "blog/lib.typ": *
 #import "blog/theme.typ": *
 
 #show: theme
 #show: article.with(
-  title: "My first post",
-  desc: [A short description.],
+  title: "Title of the blog post",
+  desc: [This is a test post.],
   published: true,
-  publish_date: datetime(year: 2026, month: 1, day: 1),
-  tags: ("example",),
+  publish_date: datetime(year: 2026, month: 10, day: 30),
+  tags: ("Programming",),
 )
-
-Write the post here.
 ```
 
-## Commands
+Tags are plain strings. A post with one tag still needs the trailing comma, so Typst reads it as an array.
 
-| Command           | Description                        |
-| ----------------- | ---------------------------------- |
-| `npm run dev`     | Start the development server       |
-| `npm run build`   | Build the static site              |
-| `npm run preview` | Preview the production build       |
-| `npm run check`   | Run Svelte and Tyquire type checks |
-| `npm run lint`    | Check formatting and lint rules    |
-| `npm run format`  | Format project files               |
+Images go in [`src/lib/content/media`](./src/lib/content/media/) and are referenced relative to the content folder:
 
-## Project structure
+```typ
+#figure(
+  image("media/my-post/screenshot.png"),
+  caption: "A screenshot",
+)
+```
 
-- `src/lib/content/` - Typst posts and shared Typst helpers.
-- `src/lib/components/article/` - Svelte components for article blocks.
-- `src/lib/posts.ts` - Post loading, sorting, and tag helpers.
-- `src/routes/posts/` - Post archive and article routes.
-- `src/routes/tags/` - Query-based tag filtering.
-- `plugins/tyquire/` - The Tyquire Vite plugin and Svelte renderer.
-- `vite.config.ts` - Tyquire, Shiki, and SvelteKit configuration (adapter, base path).
-- `package.json` `imports` - The `#lib` and `#tyquire` subpath aliases.
+For a note about the post itself, such as which series it belongs to, use the yellow notice box:
 
-## Static deployment
+```typ
+#notice[This post is the first in a series about Systems Administration.]
+```
 
-The site is built as static files in `build/` and can be deployed to any
-static host. Set `BASE_PATH` when deploying below a domain root, then run:
+## Deploying
+
+The site is built into an [nginx](./nginx.conf) container by the [Dockerfile](./Dockerfile), and served on port `8080`.
+
+1. Pushing to `main` runs the [Forgejo workflow](.forgejo/workflows/build.yml), which builds the image and pushes it to Zot.
+    - It needs the `ZOT_REGISTRY`, `ZOT_USER` and `ZOT_PASSWORD` secrets for the registry, and `COSIGN_PRIVATE_KEY` and `COSIGN_PASSWORD` for signing.
+1. The image is signed by digest with cosign, and scanned with Trivy. The results are in the job summary.
+1. Check the signature against [`deploy/cosign.pub`](./deploy/cosign.pub) before running it:
 
 ```sh
-npm run build
+cosign verify --key deploy/cosign.pub --insecure-ignore-tlog <registry>/rjmurg/blog@<digest>
 ```
 
-The generated `build/` directory is the deployment artifact.
+To serve the site below a path rather than at the domain root, set `BASE_PATH` (e.g. `/blog`) in the workflow.
 
-### GitHub Pages
+## Customization
 
-This repository includes a GitHub Actions workflow that publishes the built
-blog to GitHub Pages whenever `main` is updated. In the repository settings,
-open **Pages** and set **Source** to **GitHub Actions**.
+- [`src/lib/config.ts`](./src/lib/config.ts): Site title, description, URL, navigation and social links.
+- [`src/lib/components/Seo.svelte`](./src/lib/components/Seo.svelte), [`src/lib/seo.ts`](./src/lib/seo.ts): Page metadata and link previews.
+- [`src/lib/css/*`](./src/lib/css/): CSS styles. Colours are in `shibui.css`, and the type scale and page width in `app.css`.
+- [`src/lib/content/blog/*`](./src/lib/content/blog/): Typst helpers, theme and colours shared by the posts.
+- [`src/lib/components/article/*`](./src/lib/components/article/): Svelte components for Typst elements.
 
-For a project site, the workflow automatically builds with the repository
-name as the base path:
+## Credit
 
-```text
-https://username.github.io/repository-name/
-```
-
-For a user or organization site whose repository is named
-`username.github.io`, the base path is empty. For a custom domain on a project
-site, add a repository variable named `PAGES_CUSTOM_DOMAIN` with the value
-`true`; this makes the workflow use an empty base path. To override the
-default project-site path for another hosting arrangement, set
-`PAGES_BASE_PATH` to the required path instead.
-
-The workflow installs Node.js 22 and Typst 0.15 before running `npm ci` and
-`npm run build`. The uploaded Pages artifact is the generated `build/`
-directory.
-
-## License and customization
-
-Replace the placeholder values, including the repository and contact links, in
-`src/lib/config.ts`. Set `siteUrl` to the public site origin to enable
-canonical URLs, absolute Open Graph URLs, a valid sitemap, and absolute RSS
-links. Set `socialImageUrl` to an absolute social preview image URL if one is
-available. The generated `sitemap.xml` and `rss.xml` include published posts
-only; set `siteUrl` before deploying so their links are absolute. Then update
-the site copy and customize the theme and article styles for your site.
+- This blog is based off of the lovely [Tyquire template.](https://github.com/chinzhening/tyquire-template)
+- Its theme is inspired by [Shibui.](https://github.com/ntk148v/shibui)
+- And, the lovely [typst.](https://github.com/typst/typst)

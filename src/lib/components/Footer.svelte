@@ -36,5 +36,12 @@
                 >
             {/each}
         </nav>
+        <span class="text-xs text-faint-foreground uppercase tracking-widest">
+            Derived from Zhe Ning's <a
+                {...externalLink('https://github.com/chinzhening/tyquire-template')}
+                href="https://github.com/chinzhening/tyquire-template"
+                rel="external">Typst & SvelteKit</a
+            > blog template
+        </span>
     </div>
 </footer>
