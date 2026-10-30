@@ -26,6 +26,19 @@
   }
 )
 
+// A yellow-tinted box for asides about the post itself, e.g. which series it
+// belongs to. Unlike `callout` it has no label.
+#let notice(content) = component(
+  "notice", content,
+  paged: body => block(
+    width: 100%,
+    inset: 1em,
+    stroke: 0.5pt + colours.yellow,
+    fill: colours.yellow.lighten(88%),
+    body,
+  )
+)
+
 // Single show-rule entry point for the theme. Every PDF-only presentational
 // rule lives inside here, so a post applies the theme once via `#show:
 // theme` and a new rule added later needs no change in any post.

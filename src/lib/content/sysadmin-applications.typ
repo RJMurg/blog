@@ -10,7 +10,9 @@
   tags: ("Systems Administration", "Societies", "CS++"),
 )
 
-This post is second in a series about Systems Administration at #link("https://cspp.ie")[CS++].
+#notice[
+  This post is second in a series about Systems Administration at #link("https://cspp.ie")[CS++].
+]
 
 = Revolving Door, but Not.
 Societies in TU Dublin are run exclusively by student volunteers, who usually need to be elected every year by members.

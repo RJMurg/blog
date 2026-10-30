@@ -30,7 +30,7 @@
 <header
     class="
     container mx-auto
-    max-w-[80ch]
+    max-w-(--page-width)
     px-6
     mt-6
     pt-6

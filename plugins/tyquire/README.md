@@ -37,6 +37,11 @@ export default defineConfig({
 });
 ```
 
+`htmlTransforms` run over the HTML export before it is parsed. Setting it
+replaces the defaults, so spread `defaultHtmlTransforms` to add to them, e.g.
+`htmlTransforms: [...defaultHtmlTransforms, externalLinks()]` to open
+absolute links in a new tab.
+
 The plugin handles `.typ` files imported from the application. Each compiled
 module exports:
 

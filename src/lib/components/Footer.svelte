@@ -1,5 +1,6 @@
 <script lang="ts">
     import * as config from '#lib/config.js';
+    import { externalLink } from '#lib/utils.js';
 </script>
 
 <!-- Site footer: renders copyright and platform links. -->
@@ -7,14 +8,14 @@
     class="
     container mx-auto
     px-6 py-20
-    max-w-[80ch]
+    max-w-(--page-width)
     border-t border-border
     "
 >
     <div class="flex flex-col items-center gap-2 text-center font-monospace">
         <span class="text-xs text-faint-foreground uppercase tracking-widest">
             {config.name} &copy; {config.year} |
-            <a href={config.repositoryUrl}>Source</a>
+            <a href={config.repositoryUrl} {...externalLink(config.repositoryUrl)}>Source</a>
         </span>
         <nav
             class="
@@ -27,7 +28,12 @@
             text-xs"
         >
             {#each config.socials as social (social.name)}
-                <a class="hover-link" rel="external" href={social.href}>{social.name}</a>
+                <a
+                    class="hover-link"
+                    rel="external"
+                    href={social.href}
+                    {...externalLink(social.href)}>{social.name}</a
+                >
             {/each}
         </nav>
     </div>

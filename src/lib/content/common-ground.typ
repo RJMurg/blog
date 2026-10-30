@@ -10,8 +10,10 @@
   tags: ("Systems Administration", "Societies", "CS++"),
 )
 
-This post is the first in a series about Systems Administration at #link("https://cspp.ie")[CS++].
-This post also inspired a talk that I gave at FOSDEM in 2026, viewable #link("https://fosdem.org/2026/schedule/event/ZUVAZD-four_year_bus/")[here]
+#notice[
+  This post is the first in a series about Systems Administration at #link("https://cspp.ie")[CS++].
+  This post also inspired a talk that I gave at FOSDEM in 2026, viewable #link("https://fosdem.org/2026/schedule/event/ZUVAZD-four_year_bus/")[here]
+]
 
 = Before We Start
 This post is one of the longest I have ever written, which is why I turned it into a talk.

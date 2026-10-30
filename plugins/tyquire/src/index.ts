@@ -9,11 +9,15 @@ import { shikiHighlight } from './transforms/highlight.ts';
 import type { AstTransform, TypstDocument, TyquireOptions } from './types.ts';
 
 export { shikiHighlight } from './transforms/highlight.ts';
+export { externalLinks } from './transforms/links.ts';
 export type { ShikiHighlightOptions } from './transforms/highlight.ts';
 export type * from './types.ts';
 
+/** Applied when `htmlTransforms` is not set. Spread it to add to them rather than replace them. */
+export const defaultHtmlTransforms = [annotateStretchyMathFrames, wrapBlockMath];
+
 export default function tyquire(options: TyquireOptions = {}): Plugin {
-    const htmlTransforms = options.htmlTransforms ?? [annotateStretchyMathFrames, wrapBlockMath];
+    const htmlTransforms = options.htmlTransforms ?? defaultHtmlTransforms;
     const transforms: AstTransform[] = options.transforms ?? [shikiHighlight()];
     const fontPaths = options.fontPaths ?? [];
 

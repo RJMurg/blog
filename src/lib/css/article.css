@@ -231,6 +231,27 @@
 	}
 }
 
+/* --- Notice ---------------------------------------------------------------- */
+
+/* Mixed into the page background, so one rule covers both themes. */
+.typst .notice {
+	--notice-yellow: #eab308; /* Brand Yellow-500 */
+	margin: 1.5rem 0;
+	padding: 1rem 1.25rem;
+	border: 1px solid color-mix(in srgb, var(--notice-yellow) 45%, var(--background));
+	border-radius: 0.25rem;
+	background: color-mix(in srgb, var(--notice-yellow) 12%, var(--background));
+	color: var(--text-1);
+}
+
+.typst .notice > :first-child {
+	margin-top: 0;
+}
+
+.typst .notice > :last-child {
+	margin-bottom: 0;
+}
+
 /* Footnote section */
 .typst section[role='doc-endnotes'] {
 	margin-top: 3rem;

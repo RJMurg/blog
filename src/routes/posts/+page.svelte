@@ -42,7 +42,7 @@
     }
 
     .posts-content {
-        max-width: 80ch;
+        max-width: var(--page-width);
         margin-inline: auto;
         padding: 2rem 1.5rem 5rem;
     }

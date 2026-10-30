@@ -29,7 +29,11 @@
             <li>Configurable Shiki syntax highlighting for code blocks.</li>
             <li>
                 Clean design following Shibui (渋い) aesthetics. The default theme is inspired by
-                the <a href="https://ntk148v.github.io/shibui/">Shibui</a>
+                the <a
+                    href="https://ntk148v.github.io/shibui/"
+                    target="_blank"
+                    rel="noopener noreferrer">Shibui</a
+                >
                 hugo template.
             </li>
             <li>Light/dark theme support.</li>

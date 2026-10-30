@@ -25,7 +25,7 @@
 
 <div class="relative text-foreground min-h-screen">
     <main id="main" class="pt-8 pb-12 md:pt-16">
-        <article class="mx-auto max-w-[80ch] px-6">
+        <article class="mx-auto max-w-(--page-width) px-6">
             <div class="mb-4 border-b border-border pl-2">
                 <header>
                     <!-- Post Title -->
@@ -102,7 +102,7 @@
             </div>
         </article>
     </main>
-    <div class="container mx-auto px-6 max-w-[80ch]">
+    <div class="container mx-auto px-6 max-w-(--page-width)">
         <PostNavigation {prevPost} {nextPost} />
     </div>
 </div>

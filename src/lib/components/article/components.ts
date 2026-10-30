@@ -5,6 +5,7 @@ import type { TypstComponentProps } from '#tyquire/svelte/types.js';
 import CodeBlock from './CodeBlock.svelte';
 import FigureBlock from './FigureBlock.svelte';
 import Callout from './Callout.svelte';
+import Notice from './Notice.svelte';
 import Animation from './Animation.svelte';
 
 /**
@@ -16,5 +17,6 @@ export const components: Record<string, Component<TypstComponentProps>> = {
     code: CodeBlock,
     figure: FigureBlock,
     callout: Callout,
+    notice: Notice,
     animation: Animation
 };
