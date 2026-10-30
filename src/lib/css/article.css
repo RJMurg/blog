@@ -311,9 +311,7 @@
 
 /*
  * Images fit the column instead of scrolling, and enlarge when clicked.
- * `html.frame` gives the SVG fixed em sizes in an inline style, so these need
- * `!important`; `height: auto` then follows the viewBox. Diagrams keep
- * scrolling, as shrinking them would shrink their text.
+ * Diagrams keep scrolling, as shrinking them would shrink their text.
  */
 .typst .figure-zoom {
 	display: block;
@@ -324,9 +322,9 @@
 	cursor: zoom-in;
 }
 
-.typst .figure-zoom > :is(svg, img) {
-	max-width: 100% !important;
-	height: auto !important;
+.typst .figure-zoom > img {
+	max-width: 100%;
+	height: auto;
 }
 
 .typst .figure-zoom:focus-visible {
@@ -365,14 +363,15 @@
 }
 
 /*
- * Scaled up or down to the largest size that fits the screen. The SVG's
- * default `preserveAspectRatio` (`meet`) centres the image in this box
- * without distorting it; `object-fit` does the same for an `<img>`.
+ * Shown at the image's own pixel size (Typst sets it as `width`/`height`),
+ * and scaled down to fit smaller screens. Not scaled up: that only stretches
+ * pixels the file doesn't have.
  */
-.typst .figure-dialog :is(svg, img) {
-	width: 95vw !important;
-	height: 95dvh !important;
-	object-fit: contain;
+.typst .figure-dialog img {
+	max-width: 95vw;
+	max-height: 95dvh;
+	width: auto;
+	height: auto;
 }
 
 .typst .figure-block > figcaption {

@@ -64,14 +64,10 @@
 #let figure-rules(body) = {
   show figure: it => if is-html() {
     component("figure", {
-      let e = it.body
-      if is-component(e) or (type(e) == content and e.func() == html.elem) {
-        e
-      } else if it.kind == image {
-        html.frame(e)
-      } else {
-        e
-      }
+      // Images are left to Typst, which exports them as a native `<img>`.
+      // Wrapping them in `html.frame` would draw them inside an SVG instead,
+      // which browsers resample worse.
+      it.body
       if it.caption != none {
         slot("caption-label", [#it.supplement #context numbering(
           it.numbering,
