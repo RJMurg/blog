@@ -49,7 +49,7 @@
 
     .posts-header {
         padding-bottom: 1.5rem;
-        font-family: var(--font-monospace);
+        font-family: var(--font-sans);
     }
 
     h1 {
@@ -70,7 +70,7 @@
         width: 100%;
         margin-top: 1.5rem;
         border-collapse: collapse;
-        font-family: var(--font-monospace);
+        font-family: var(--font-sans);
     }
 
     .post-table td {
