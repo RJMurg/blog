@@ -2,6 +2,8 @@
 @import './shibui.css';
 @import './math.css';
 
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap');
+
 @theme {
 	--color-surface-1: var(--surface-1);
 	--color-surface-2: var(--surface-2);

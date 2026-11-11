@@ -6,9 +6,12 @@ env:
   # Served from the domain root (blog.rjm.ie); set e.g. /blog to serve below a path
   BASE_PATH: ''
 
+# Every pushed commit on the default branch builds and publishes an image (tagged with its commit SHA,
+# its branch and `latest`); version tag pushes also publish semver tags
 on:
   push:
     branches: ['main', 'master']
+    tags: ['*']
     paths:
       # We need to include everything then exclude the files we don't want to trigger the workflow
       - '**'
@@ -44,8 +47,11 @@ jobs:
         with:
           images: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}
           tags: |
+            type=ref,event=branch
+            type=ref,event=tag
+            type=semver,pattern={{version}}
+            type=semver,pattern={{major}}.{{minor}}
             type=sha,format=long
-            type=match,pattern=main
             type=raw,value=latest,enable={{is_default_branch}}
           flavor: |
             latest=auto
