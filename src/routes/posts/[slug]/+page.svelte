@@ -30,14 +30,14 @@
                 <header>
                     <!-- Post Title -->
                     <h1
-                        class="font-monospace text-2xl font-medium tracking-tighter text-balance md:text-3xl"
+                        class="font-sans text-2xl font-bold tracking-tighter text-balance md:text-3xl"
                     >
                         {metadata.title}
                     </h1>
 
                     <!-- Description -->
                     {#if metadata.desc}
-                        <p class="mt-2 font-monospace">{metadata.desc}</p>
+                        <p class="mt-2 font-sans">{metadata.desc}</p>
                     {/if}
 
                     <!-- Tags -->

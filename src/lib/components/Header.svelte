@@ -37,10 +37,10 @@
     "
 >
     <div class="flex gap-4 justify-between">
-        <a class="font-monospace text-md pt-2 pb-1" href={resolve('/posts')} aria-label="Home"
+        <a class="font-sans text-md pt-2 pb-1" href={resolve('/posts')} aria-label="Home"
             ><span>{config.name}'s Blog</span></a
         >
-        <nav class="items-center flex font-monospace lowercase text-dim-foreground">
+        <nav class="items-center flex font-sans lowercase text-dim-foreground">
             <!-- Block form, not disable-next-line: the href sits mid-tag and the
                  directive can only target the line after it. -->
             <!-- eslint-disable svelte/no-navigation-without-resolve -- already resolved, in config.ts:8-10 -->
