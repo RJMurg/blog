@@ -10,6 +10,10 @@
   tags: ("Programming",),
 )
 
+#notice[
+  This post is out of date, and since its publication, the site has been rewritten to use #link("https://github.com/chinzhening/tyquire-template")[Tyquire].
+]
+
 #link("https://typst.app/home/")[Typst] is a typesetter that is commonly called a modern version of #link("https://www.latex-project.org/")[LaTeX].
 Unlike Microsoft Word, Google Docs or Apple Notes, typesetters are written in standard text and all of the markup is done through functions or short-hand.
 
