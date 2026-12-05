@@ -4,7 +4,7 @@
 #show: theme
 #show: article.with(
   title: "Goodbye Prisma",
-  desc: [The straw that broke the camel's back, and why I am saying goodbye to one of the most important packages in my web stack],
+  desc: [The straw that broke the camel's back, and why I am saying goodbye to one of the most important libraries in my web stack],
   published: true,
   publish_date: datetime(year: 2026, month: 12, day: 5),
   tags: ("Programming", "Rant",),
@@ -16,7 +16,7 @@
 
 I've been using Prisma since I first made #link("https://stars.rjm.ie")[Starboard] in September 2024. I loved it so much!
 It has been a core part of all of my web-based projects since then.
-Today, I am saying goodbye to it and ripping it out of my web app templates, and eventually, everything else I'm using it in.
+Today, I am saying goodbye to it and ripping it out of my web app templates, and eventually, everything else I wrote using it.
 
 = Early Days
 I started with Prisma 5 when I was writing Starboard, back then the Prisma Engine was in Rust and
@@ -69,7 +69,7 @@ model Storage {
 
 == Stupid Simple Consumption
 
-Using Prisma was incredibly easy. Since it used TypeScript, the entire DB would be typed and it made making CRUD operations
+Using Prisma was incredibly easy. Since it used TypeScript, the entire DB would be typed and it made CRUD operations
 genuinely enjoyable.
 
 #figure(```ts
@@ -86,11 +86,11 @@ await prisma.tasks.create({
 == Version Controlling DB State
 
 When you updated the state of the Database, it would store the SQL file in the `prisma/migrations` directory.
-This meant that if you had to do manual data migration to have it match the new state, you'd be able to add it there,
-and when the new system was deployed it would be handled automatically. I LOVED this. This saved me so many headaches
-during complete DB rewrites.
+This meant that if you had to do manual data migration to have it properly stored in the new state,
+you'd be able to add it there, and when the new system was deployed it would be handled automatically. I LOVED this.
+This saved me so many headaches during complete DB rewrites.
 
-These would then be run sequentially so in theory it didn't matter how old your deployment was, it would take the
+These would then be run sequentially so, in theory it didn't matter how old your deployment was, it would take the
 migration in stride and continue on as if nothing happened. Seamless!
 
 = Enter: Prisma 7
@@ -99,7 +99,7 @@ This is when I started falling out of love with Prisma as a package.
 I actually had no issue at all with Prisma removing the Rust engine. This actually made it easier for me to develop
 on my NixOS PC (because NixOS is weird and has issues sometimes).
 
-Infact, my biggest issue was this brand new `prisma.config.ts` file which I still beleive is entirely unnecessary.
+Infact, my biggest issue was this brand new `prisma.config.ts` file which I still believe is entirely unnecessary.
 Prisma has its own DSL already, why does this require a separate file for configurations when all of the values and keys
 are strings or booleans?
 
@@ -138,7 +138,7 @@ export declare type PrismaConfig = {
 };
 ```, caption: [The Prisma Config type from the #link("https://www.prisma.io/docs/orm/v7/reference/prisma-config-reference#configuration-interface")[Prisma Docs]], kind: "snippet", supplement: [Snippet])
 
-This caused me a huge headache and some of my favourite projects are still written in Prisma 5 or 6, even though those have vulnerabilities!
+This caused me a huge headache and some of my favourite projects I've written are still written in Prisma 5 or 6, even though those have vulnerabilities!
 
 = Enter: Prisma 8
 
@@ -202,7 +202,7 @@ But I will HAPPILY take it over risking Prisma's core team decided to do more st
 
 
 Oh, also. Prisma, your new logo is ugly, Bring back the triangle! It's not even reminiscent of a prism anymore,
-and #link("https://overnice.com/")[Overnice Studio] (who created the original Prisma Logo) were #link("https://www.instagram.com/p/C-0XWTPouE5/?img_index=1")[incredibly proud of it making its way to Times Square].
+and #link("https://overnice.com/")[Overnice Studio], who created the original Prisma Logo, were #link("https://www.instagram.com/p/C-0XWTPouE5/?img_index=1")[incredibly proud of it making its way to Times Square].
 And they should be, it's a great brand identity! (I love brand identities, I think they're so important.
 In fact, you can see mine #link("https://brand.rjm.ie")[here].)
 
