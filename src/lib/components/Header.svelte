@@ -37,8 +37,10 @@
     "
 >
     <div class="flex gap-4 justify-between">
-        <a class="font-sans text-md pt-2 pb-1" href={resolve('/posts')} aria-label="Home"
-            ><span>{config.name}'s Blog</span></a
+        <a
+            class="font-sans text-lg font-medium pt-2 pb-1"
+            href={resolve('/posts')}
+            aria-label="Home"><span>{config.name}'s Blog</span></a
         >
         <nav class="items-center flex font-sans lowercase text-dim-foreground">
             <!-- Block form, not disable-next-line: the href sits mid-tag and the
@@ -49,7 +51,8 @@
                     class="
                         px-2
                         justify-self-center
-                        text-xs
+                        text-md
+                        font-medium
                         uppercase tracking-widest
                         "
                     href={navPage.href}
