@@ -14,7 +14,7 @@ export function getRasterUrl(title: string, description: string): string {
         title: truncate(title, 15),
         subtitle: `${truncate(description, 40)}\nA blog post by RJM`
     });
-    return `https://api.murga.cloud/raster/header?${params.toString().replaceAll('+', '%20')}`;
+    return `https://api.murga.cloud/raster/header?${params.toString().replaceAll('+', '%20')}&format=og`;
 }
 
 export function escapeXml(value: string): string {
