@@ -78,7 +78,7 @@ but this may change as Starboard expands.
 
 = What's next for Starboard?
 Starboard has changed so much in just over 2 weeks, when I rebuilt Starboard from the ground up.
-I talked about the automatic deployment system I have set up for it and my other projects #link("http://localhost:5173/posts/being-a-sysadmin")[here].
+I talked about the automatic deployment system I have set up for it and my other projects #link("/posts/being-a-sysadmin")[here].
 
 I'm not dead-set on the next featureset for Starboard, but some things that come to mind are:
 - Faster deployment
