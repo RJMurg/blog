@@ -1,4 +1,4 @@
-import { createHighlighter, type Highlighter } from 'shiki';
+import { bundledLanguages, createHighlighter, type Highlighter } from 'shiki';
 import type { AstTransform, TypstNode } from '../types.ts';
 import { SUPPORTED_LANGS } from '../constants.ts';
 
@@ -10,13 +10,13 @@ export interface ShikiHighlightOptions {
 function walk(
     nodes: TypstNode[],
     highlighter: Highlighter,
-    langs: readonly string[],
     theme: string | { light: string; dark: string },
     warn: (message: string) => void
 ): void {
     for (const node of nodes) {
         if (node.kind === 'code') {
-            const supported = (langs as readonly string[]).includes(node.lang);
+            // Loaded languages include aliases such as `ts` and `sh`.
+            const supported = highlighter.getLoadedLanguages().includes(node.lang);
             const highlightLang = supported ? node.lang : 'plaintext';
 
             if (!supported && node.lang !== 'plaintext') {
@@ -43,19 +43,33 @@ function walk(
         }
 
         if (node.kind === 'element') {
-            walk(node.children, highlighter, langs, theme, warn);
+            walk(node.children, highlighter, theme, warn);
             continue;
         }
 
         if (node.kind === 'component') {
-            walk(node.children, highlighter, langs, theme, warn);
+            walk(node.children, highlighter, theme, warn);
             if (node.slots) {
                 for (const slot of Object.values(node.slots)) {
-                    walk(slot, highlighter, langs, theme, warn);
+                    walk(slot, highlighter, theme, warn);
                 }
             }
         }
     }
+}
+
+function collectLangs(nodes: TypstNode[], out = new Set<string>()): Set<string> {
+    for (const node of nodes) {
+        if (node.kind === 'code') {
+            out.add(node.lang);
+        } else if (node.kind === 'element') {
+            collectLangs(node.children, out);
+        } else if (node.kind === 'component') {
+            collectLangs(node.children, out);
+            for (const slot of Object.values(node.slots ?? {})) collectLangs(slot, out);
+        }
+    }
+    return out;
 }
 
 export function shikiHighlight(opts: ShikiHighlightOptions = {}): AstTransform {
@@ -68,7 +82,16 @@ export function shikiHighlight(opts: ShikiHighlightOptions = {}): AstTransform {
             themes: typeof theme === 'string' ? [theme] : [theme.light, theme.dark],
             langs: [...langs]
         });
-        walk(doc.children, highlighter, langs, theme, warn);
+        // `langs` is only preloaded; any other language Shiki bundles is
+        // loaded the first time a post uses it.
+        const loaded = highlighter.getLoadedLanguages();
+        const missing = [...collectLangs(doc.children)].filter(
+            (lang) => !loaded.includes(lang) && lang in bundledLanguages
+        );
+        if (missing.length > 0) {
+            await highlighter.loadLanguage(...(missing as (keyof typeof bundledLanguages)[]));
+        }
+        walk(doc.children, highlighter, theme, warn);
     };
 
     transform.dispose = () => {
