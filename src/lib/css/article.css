@@ -2,7 +2,7 @@
 
 .typst {
 	font-family: var(--font-sans);
-	font-size: 0.75rem;
+	font-size: 1rem;
 	line-height: 1.5;
 	color: var(--text-2);
 	text-rendering: optimizeLegibility;
@@ -43,12 +43,14 @@
 .typst h1 {
 	font-size: 1.5rem;
 	margin-top: 1.5rem;
+	font-weight: 800;
 }
 
 .typst h2 {
 	font-size: 1.25rem;
 	margin-top: 2rem;
 	margin-bottom: 1rem;
+	font-weight: 700;
 }
 
 @media (min-width: 42rem) {
@@ -64,19 +66,23 @@
 .typst h3 {
 	font-size: 1.125rem;
 	margin-top: 1.75rem;
+	font-weight: 700;
 }
 
 .typst h4 {
 	font-size: 1rem;
 	text-transform: uppercase;
+	font-weight: 600;
 }
 
 .typst h5 {
-	font-size: 0.875rem;
+	font-size: 1rem;
+	font-weight: 600;
 }
 
 .typst h6 {
-	font-size: 0.75rem;
+	font-size: 1rem;
+	font-weight: 600;
 }
 
 .typst h4,
@@ -91,6 +97,7 @@
 	margin-top: 0;
 	margin-bottom: 1.25rem;
 	text-wrap: pretty;
+	font-weight: 500;
 }
 
 /* ─── Blockquote ───────────────────────────────────────────────────────────────── */
@@ -124,7 +131,7 @@
 	border: 1px solid var(--border);
 	border-radius: 0.375rem;
 	vertical-align: middle;
-	font-size: 0.6rem;
+	font-size: 0.9rem;
 	font-family: var(--font-monospace);
 	background-color: var(--surface-2);
 	padding: 1px 3px;
@@ -164,6 +171,7 @@
 	margin-bottom: 0.2rem;
 	line-height: 1.6;
 	text-wrap: pretty;
+	font-weight: 500;
 }
 
 .typst li > p {
@@ -377,7 +385,7 @@
 
 .typst .figure-block > figcaption {
 	font-family: var(--font-sans);
-	font-size: 0.875rem;
+	font-size: 1rem;
 	line-height: 1.5;
 	text-wrap: pretty;
 	max-width: 70ch;

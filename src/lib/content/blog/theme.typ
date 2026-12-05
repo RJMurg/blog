@@ -5,7 +5,7 @@
   sans: "Montserrat",
 )
 
-#let web-root-size = 12pt
+#let web-root-size = 14pt
 #let font-size = 0.75 * web-root-size
 #let rem(value) = value * font-size
 
